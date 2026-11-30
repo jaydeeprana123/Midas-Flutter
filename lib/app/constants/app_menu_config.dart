@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:midas/Shared/Models/app_permission_model.dart';
 import 'package:midas/app/constants/app_strings.dart';
 import 'package:midas/app/routes/app_routes.dart';
 
@@ -73,6 +74,13 @@ class AppMenuConfig {
       icon: Icons.sync_problem,
       section: AppMenuSection.assets,
       route: AppRoutes.changeLocationByAsset,
+    ),
+    AppMenuItem(
+      permissionLabel: AppPermission.transitAssetsLabel,
+      title: AppStrings.transit,
+      icon: Icons.outbound,
+      section: AppMenuSection.assets,
+      route: AppRoutes.transitAssetSelection,
     ),
     AppMenuItem(
       permissionLabel: 'Identify Asset',
@@ -152,6 +160,13 @@ class AppMenuConfig {
       route: AppRoutes.changeLocationByMaterial,
     ),
     AppMenuItem(
+      permissionLabel: AppPermission.transitAssetsLabel,
+      title: AppStrings.transit,
+      icon: Icons.outbound,
+      section: AppMenuSection.materials,
+      route: AppRoutes.transitAssetSelection,
+    ),
+    AppMenuItem(
       permissionLabel: 'Identify Material',
       title: AppStrings.identifyMaterial,
       icon: Icons.search,
@@ -188,5 +203,5 @@ class AppMenuConfig {
     }).toList();
   }
 
-  static String _normalize(String value) => value.trim().toLowerCase();
+  static String _normalize(String value) => AppPermission.keyFor(value);
 }

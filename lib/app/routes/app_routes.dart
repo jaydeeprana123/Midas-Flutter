@@ -11,6 +11,8 @@ abstract class AppRoutes {
   static const changeLocationByAsset = '/change-location-by-asset';
   static const scanAssetForChangeLocation = '/scan-asset-for-change-location';
   static const changeLocationByMaterial = '/change-location-by-material';
+  static const transitAssetSelection = '/transit-asset-selection';
+  static const transitForm = '/transit-form';
   static const scanMaterialForChangeLocation =
       '/scan-material-for-change-location';
   static const identifyAsset = '/identify-asset';

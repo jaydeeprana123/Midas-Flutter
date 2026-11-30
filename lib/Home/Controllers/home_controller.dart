@@ -46,7 +46,7 @@ class HomeController extends GetxController {
 
   void _applyPermissions(List<AppPermission> permissions) {
     final labels = permissions
-        .map((permission) => permission.label.trim().toLowerCase())
+        .map((permission) => AppPermission.keyFor(permission.label))
         .toSet();
 
     _permissionLabels = labels;

@@ -56,10 +56,14 @@ import 'package:midas/Location/Controllers/assign_location_tag_controller.dart';
 import 'package:midas/Location/Controllers/change_location_by_asset_controller.dart';
 import 'package:midas/Location/Controllers/change_location_by_location_controller.dart';
 import 'package:midas/Location/Controllers/change_location_by_material_controller.dart';
+import 'package:midas/Location/Controllers/transit_asset_selection_controller.dart';
+import 'package:midas/Location/Controllers/transit_form_controller.dart';
 import 'package:midas/Location/Views/assign_location_tag_view.dart';
 import 'package:midas/Location/Views/change_location_by_asset_view.dart';
 import 'package:midas/Location/Views/change_location_by_location_view.dart';
 import 'package:midas/Location/Views/change_location_by_material_view.dart';
+import 'package:midas/Location/Views/transit_asset_selection_view.dart';
+import 'package:midas/Location/Views/transit_form_view.dart';
 import 'package:midas/Location/Views/scan_asset_qr_change_location_view.dart';
 import 'package:midas/Location/Views/scan_material_qr_change_location_view.dart';
 import 'package:midas/Location/location_repository.dart';
@@ -212,6 +216,7 @@ class AppPages {
             locationRepository: Get.find<LocationRepository>(),
             materialRepository: Get.find<MaterialRepository>(),
             rfidService: Get.find<RfidService>(),
+            secureStorage: Get.find<SecureStorageService>(),
           ),
         );
       }),
@@ -219,6 +224,32 @@ class AppPages {
     GetPage(
       name: AppRoutes.scanMaterialForChangeLocation,
       page: () => const ScanMaterialQrChangeLocationView(),
+    ),
+    GetPage(
+      name: AppRoutes.transitAssetSelection,
+      page: () => const TransitAssetSelectionView(),
+      binding: BindingsBuilder(() {
+        Get.lazyPut(
+          () => TransitAssetSelectionController(
+            locationRepository: Get.find<LocationRepository>(),
+            secureStorage: Get.find<SecureStorageService>(),
+          ),
+          fenix: true,
+        );
+      }),
+    ),
+    GetPage(
+      name: AppRoutes.transitForm,
+      page: () => const TransitFormView(),
+      binding: BindingsBuilder(() {
+        Get.lazyPut(
+          () => TransitFormController(
+            locationRepository: Get.find<LocationRepository>(),
+            secureStorage: Get.find<SecureStorageService>(),
+          ),
+          fenix: true,
+        );
+      }),
     ),
     GetPage(
       name: AppRoutes.identifyAsset,

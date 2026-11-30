@@ -465,4 +465,92 @@ class AppStrings {
       'Unable to submit material issue note.';
   static const unableToSubmitMaterialIssueNoteRetry =
       'Unable to submit material issue note. Please try again.';
+
+  // Transit form
+  static const home = 'Home';
+  static const operations = 'Operations';
+  static const changeLocation = 'Change Location';
+  static const transitForm = 'Transit Form';
+  static const selectAsset = 'Select Asset';
+  static const changeAsset = 'Change Asset';
+  static const selectAssetToContinue = 'Select an asset to continue.';
+  static const unableToSearchAssetsRetry =
+      'Unable to search assets. Please try again.';
+  static const noTransitReport = 'No transit records found.';
+  static const unableToLoadTransitReport =
+      'Unable to load the transit report. Please try again.';
+  static const assetInformation = 'Asset Information';
+  static const srNo = 'Sr.No';
+  static const withinOrganization = 'Within-Organization';
+  static const withinOrganizationGroup = 'Within-OrganizationGroup';
+  static const outsideOrganization = 'Outside-Organization';
+  static const fromOrganization = 'From Organization';
+  static const fromSection = 'From Section';
+  static const toSection = 'To Section';
+  static const toOrganization = 'To Organization';
+  static const contactPerson = 'Contact Person';
+  static const contactNumber = 'Contact Number';
+  static const purpose = 'Purpose';
+  static const isReturnable = 'Is Returnable';
+  static const expectedReturnDate = 'Expected Return Date';
+  static const outsideOrganizationName = 'Outside Organization Name';
+  static const outsideType = 'Outside Type';
+  static const contactName = 'Contact Name';
+  static const returnToForm = 'Return to Form';
+  static const createTransit = 'Create Transit';
+  static const selectFromOrganization = '--Select From Organization--';
+  static const selectFromSection = '--Select From Section--';
+  static const selectToSection = '--Select To Section--';
+  static const selectToOrganization = '--Select To Organization--';
+  static const selectContactPerson = '--Select Contact Person--';
+  static const selectToOrganizationFirst = 'Select To Organization first';
+  static const selectFromOrganizationFirst = 'Select From Organization first';
+  static const selectOutsideType = '--Select Outside Type--';
+  static const selectPurpose = '--Select Purpose--';
+  static const enterOutsideOrganizationName = 'Enter Outside Organization Name';
+  static const enterContactName = 'Enter Contact Name';
+  static const enterContactNumber = 'Enter Contact Number';
+  static const customRemark = 'Remark';
+  static const enterRemark = 'Enter your remark here...';
+  static const datePlaceholder = 'dd-mm-yyyy';
+  static const transitType = 'Transit Type';
+  static const latestTransit = 'Latest Transit';
+  static const updateStatus = 'Update Status';
+  static const updateTransitStatus = 'Update Transit Status';
+  static const selectStatus = '--Select Status--';
+  static const transitReport = 'Transit Stock-In Report';
+  static const transitCreatedSuccessfully = 'Transit created successfully.';
+  static const unableToCreateTransit = 'Unable to create transit.';
+  static const unableToCreateTransitRetry =
+      'Unable to create transit. Please try again.';
+  static const transitStatusUpdated = 'Transit status updated successfully.';
+  static const unableToUpdateTransitStatus =
+      'Unable to update transit status. Please try again.';
+  static const unableToLoadTransitForm =
+      'Unable to load transit form details. Please try again.';
+  static const fromOrganizationRequired = 'From Organization is required.';
+  static const fromSectionRequired = 'From Section is required.';
+  static const toSectionRequired = 'To Section is required.';
+  static const toOrganizationRequired = 'To Organization is required.';
+  static const contactPersonRequired = 'Contact Person is required.';
+  static const outsideOrganizationNameRequired =
+      'Outside Organization Name is required.';
+  static const outsideTypeRequired = 'Outside Type is required.';
+  static const contactNameRequired = 'Contact Name is required.';
+  static const purposeRequired = 'Purpose is required.';
+  static const customRemarkRequired = 'Remark is required.';
+  static const expectedReturnDateRequired =
+      'Expected Return Date is required.';
+  static const returnDateCannotBePast =
+      'Expected return date cannot be in the past.';
+  static const invalidContactNumber =
+      'Please enter a valid contact number.';
+  static const assetsRequiredForTransit =
+      'Select at least one asset before creating a transit.';
+  static const multipleOrganizationsWarning =
+      'Selected assets belong to different organizations. Transit them separately.';
+  static const assetMustReturnToOriginalSection =
+      'The asset must be returned to its original section.';
+  static const transitAccessDenied =
+      'You do not have permission to access Transit.';
 }

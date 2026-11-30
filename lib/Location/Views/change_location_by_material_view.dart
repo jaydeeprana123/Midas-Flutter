@@ -28,7 +28,7 @@ class ChangeLocationByMaterialView
                   children: [
                     _ChangeTypeSection(),
                     Obx(() {
-                      if (!controller.hasChangeType) {
+                      if (!controller.hasChangeType || controller.isTransit) {
                         return const SizedBox.shrink();
                       }
                       return Column(
@@ -155,25 +155,26 @@ class _ChangeTypeSection extends GetView<ChangeLocationByMaterialController> {
                     },
             ),
           ),
-          Expanded(
-            child: RadioListTile<LocationChangeType>(
-              title: Text(
-                AppStrings.transit,
-                style: AppTextStyles.body(color: Colors.black87),
+          if (controller.canAccessTransit.value)
+            Expanded(
+              child: RadioListTile<LocationChangeType>(
+                title: Text(
+                  AppStrings.transit,
+                  style: AppTextStyles.body(color: Colors.black87),
+                ),
+                value: LocationChangeType.transit,
+                groupValue: controller.changeType.value,
+                activeColor: AppTheme.primary,
+                contentPadding: EdgeInsets.zero,
+                onChanged: controller.isLoadingRemarks.value
+                    ? null
+                    : (value) {
+                        if (value != null) {
+                          controller.onChangeTypeSelected(value);
+                        }
+                      },
               ),
-              value: LocationChangeType.transit,
-              groupValue: controller.changeType.value,
-              activeColor: AppTheme.primary,
-              contentPadding: EdgeInsets.zero,
-              onChanged: controller.isLoadingRemarks.value
-                  ? null
-                  : (value) {
-                      if (value != null) {
-                        controller.onChangeTypeSelected(value);
-                      }
-                    },
             ),
-          ),
         ],
       ),
     );
@@ -339,7 +340,9 @@ class _UpdateButton extends GetView<ChangeLocationByMaterialController> {
       () => ElevatedButton(
         onPressed: controller.isUpdating.value
             ? null
-            : controller.updateMaterialLocation,
+            : controller.isTransit
+                ? controller.openTransitForm
+                : controller.updateMaterialLocation,
         child: controller.isUpdating.value
             ? const SizedBox(
                 height: 22,
@@ -349,7 +352,11 @@ class _UpdateButton extends GetView<ChangeLocationByMaterialController> {
                   strokeWidth: 2.5,
                 ),
               )
-            : const Text(AppStrings.update),
+            : Text(
+                controller.isTransit
+                    ? AppStrings.transitForm
+                    : AppStrings.update,
+              ),
       ),
     );
   }

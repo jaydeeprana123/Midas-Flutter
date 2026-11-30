@@ -68,6 +68,18 @@ class SecureStorageService {
     return _storage.write(key: _keyPermissions, value: encoded);
   }
 
+  Future<bool> hasPermission(String label) async {
+    final target = AppPermission.keyFor(label);
+    if (target.isEmpty) return false;
+    final permissions = await getPermissions();
+    return permissions.any(
+      (permission) => permission.isActive && permission.matches(target),
+    );
+  }
+
+  Future<bool> get canAccessTransit =>
+      hasPermission(AppPermission.transitAssetsLabel);
+
   Future<List<AppPermission>> getPermissions() async {
     final raw = await _storage.read(key: _keyPermissions);
     if (raw == null || raw.isEmpty) return [];

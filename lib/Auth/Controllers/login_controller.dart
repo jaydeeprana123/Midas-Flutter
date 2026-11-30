@@ -108,7 +108,7 @@ class LoginController extends GetxController {
         orgLabel: resolvedOrgLabel,
         orgId: data.orgId,
         userId: data.id,
-        permissions: data.applicationPermission,
+        permissions: data.menuPermissions,
       );
       apiClient.setAuthToken(data.token);
 

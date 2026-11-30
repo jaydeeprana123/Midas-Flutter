@@ -6,11 +6,15 @@ import 'package:get/get.dart';
 import 'package:midas/AssetTag/Views/qr_scanner_view.dart';
 import 'package:midas/Location/Models/change_location_remark_model.dart';
 import 'package:midas/Location/Views/scan_material_qr_change_location_view.dart';
+import 'package:midas/Location/Models/transit_models.dart';
 import 'package:midas/Location/location_change_type.dart';
 import 'package:midas/Location/location_repository.dart';
+import 'package:midas/app/routes/app_routes.dart';
 import 'package:midas/Material/Models/material_tagging_detail_model.dart';
 import 'package:midas/Material/material_repository.dart';
+import 'package:midas/Shared/Models/app_permission_model.dart';
 import 'package:midas/Shared/Services/rfid_service.dart';
+import 'package:midas/Shared/Services/secure_storage_service.dart';
 import 'package:midas/Shared/Widgets/app_message_dialog.dart';
 import 'package:midas/app/constants/app_strings.dart';
 
@@ -19,11 +23,13 @@ class ChangeLocationByMaterialController extends GetxController {
     required this.locationRepository,
     required this.materialRepository,
     required this.rfidService,
+    required this.secureStorage,
   });
 
   final LocationRepository locationRepository;
   final MaterialRepository materialRepository;
   final RfidService rfidService;
+  final SecureStorageService secureStorage;
 
   final destinationLocationController = TextEditingController();
   final searchMaterialController = TextEditingController();
@@ -37,6 +43,7 @@ class ChangeLocationByMaterialController extends GetxController {
   final isLoadingRemarks = false.obs;
   final isSearchingMaterials = false.obs;
   final isUpdating = false.obs;
+  final canAccessTransit = false.obs;
   final isRfidConnected = false.obs;
   final isMaterialScanScreenOpen = false.obs;
   final hasSearchQuery = false.obs;
@@ -55,6 +62,16 @@ class ChangeLocationByMaterialController extends GetxController {
   void onInit() {
     super.onInit();
     _initRfid();
+    _loadTransitPermission();
+  }
+
+  Future<void> _loadTransitPermission() async {
+    canAccessTransit.value = await secureStorage.hasPermission(
+      AppPermission.transitAssetsLabel,
+    );
+    if (!canAccessTransit.value && isTransit) {
+      changeType.value = null;
+    }
   }
 
   Future<void> _initRfid() async {
@@ -77,6 +94,7 @@ class ChangeLocationByMaterialController extends GetxController {
   }
 
   Future<void> onChangeTypeSelected(LocationChangeType type) async {
+    if (type == LocationChangeType.transit && !canAccessTransit.value) return;
     if (changeType.value == type) return;
     changeType.value = type;
     selectedRemark.value = null;
@@ -84,7 +102,41 @@ class ChangeLocationByMaterialController extends GetxController {
     if (!isShift) {
       destinationLocationController.clear();
     }
+    if (type == LocationChangeType.transit) {
+      remarks.clear();
+      return;
+    }
     await _loadRemarks();
+  }
+
+  Future<void> openTransitForm() async {
+    if (!canAccessTransit.value) {
+      await showAppMessageDialog(AppStrings.transitAccessDenied);
+      return;
+    }
+    if (selectedMaterials.isEmpty) {
+      Get.snackbar(
+        AppStrings.selectedMaterialsRequired,
+        AppStrings.selectMaterialsBeforeUpdate,
+        snackPosition: SnackPosition.BOTTOM,
+      );
+      return;
+    }
+    final missingTag = selectedMaterials.any(
+      (material) => material.tagCode.trim().isEmpty,
+    );
+    if (missingTag) {
+      Get.snackbar(
+        AppStrings.selectedMaterialsRequired,
+        AppStrings.selectedMaterialsMissingTagDetails,
+        snackPosition: SnackPosition.BOTTOM,
+      );
+      return;
+    }
+    await Get.toNamed(
+      AppRoutes.transitForm,
+      arguments: TransitFormArguments.fromMaterials(selectedMaterials),
+    );
   }
 
   Future<void> _loadRemarks() async {

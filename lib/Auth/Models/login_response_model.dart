@@ -47,6 +47,7 @@ class LoginData {
   String name;
   String token;
   List<AppPermission> applicationPermission;
+  List<AppPermission> appPermission;
 
   LoginData({
     this.id,
@@ -56,7 +57,21 @@ class LoginData {
     required this.name,
     required this.token,
     required this.applicationPermission,
+    this.appPermission = const [],
   });
+
+  /// Mobile menu labels from both login permission arrays.
+  List<AppPermission> get menuPermissions {
+    final seen = <String>{};
+    final merged = <AppPermission>[];
+    for (final permission in [...appPermission, ...applicationPermission]) {
+      if (!permission.isActive) continue;
+      final key = permission.label.trim().toLowerCase();
+      if (!seen.add(key)) continue;
+      merged.add(permission);
+    }
+    return merged;
+  }
 
   factory LoginData.fromJson(Map<String, dynamic> json) => LoginData(
         id: _toInt(json["id"] ?? json["Id"]),
@@ -67,14 +82,10 @@ class LoginData {
                 .toString(),
         name: (json["name"] ?? json["Name"] ?? "").toString(),
         token: (json["token"] ?? json["Token"] ?? "").toString(),
-        applicationPermission: json["applicationPermission"] is List
-            ? List<AppPermission>.from(
-                (json["applicationPermission"] as List)
-                    .whereType<Map>()
-                    .map((x) => AppPermission.fromJson(
-                        Map<String, dynamic>.from(x))),
-              )
-            : <AppPermission>[],
+        applicationPermission: _permissions(
+          json["applicationPermission"] ?? json["ApplicationPermission"],
+        ),
+        appPermission: _permissions(json["appPermission"] ?? json["AppPermission"]),
       );
 
   Map<String, dynamic> toJson() => {
@@ -86,7 +97,25 @@ class LoginData {
         "token": token,
         "applicationPermission":
             List<dynamic>.from(applicationPermission.map((x) => x.toJson())),
+        "appPermission":
+            List<dynamic>.from(appPermission.map((x) => x.toJson())),
       };
+}
+
+List<AppPermission> _permissions(dynamic value) {
+  if (value is! List) return const [];
+  final permissions = <AppPermission>[];
+  for (final item in value) {
+    if (item is String) {
+      final label = item.trim();
+      if (label.isNotEmpty) permissions.add(AppPermission(label: label));
+      continue;
+    }
+    if (item is Map) {
+      permissions.add(AppPermission.fromJson(Map<String, dynamic>.from(item)));
+    }
+  }
+  return permissions;
 }
 
 int? _toInt(dynamic value) {
